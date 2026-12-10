@@ -1,0 +1,28 @@
+{% extends 'base.html' %}{% block body %}
+{% set mal = s['pred_class'] in malignant %}
+<section class="card rise">
+  <div class="res-head">
+    <img class="thumb" src="{{ url_for('scan_image', sid=s['id']) }}" alt="">
+    <div>
+      <div class="sub">{{ t('pred') }}</div>
+      <div class="big {{ 'red' if mal else 'green' }}">{{ cname(s['pred_class']) }}</div>
+      <div>{{ t('conf') }}: <b id="count" data-v="{{ (s['confidence']*100)|round|int }}">0%</b>
+        <span class="chip {{ 'chip-red' if mal else 'chip-green' }}">{{ t('grp_mal') if mal else t('grp_ben') }}</span>
+        {% if s['is_demo'] %}<span class="chip chip-amber">{{ t('demo_tag') }}</span>{% endif %}</div>
+    </div>
+  </div>
+  {% if low %}<div class="warn pulse">⚠ {{ t('low') }}</div>{% endif %}
+  <div class="advice"><b>{{ t('advice') }}</b><br>{{ advice }}</div>
+  <h3>{{ t('probs') }}</h3>
+  {% for c, p in rows %}
+  <div class="bar-row"><span class="bl">{{ cname(c) }}</span>
+    <div class="trk"><div class="fill {{ ('red' if c in malignant else 'green') if c == s['pred_class'] else 'soft' }}" data-w="{{ (p*100)|round|int }}"></div></div>
+    <span class="bp">{{ (p*100)|round|int }}%</span></div>
+  {% endfor %}
+  <h3>{{ t('your_symptoms') }}</h3>
+  <p class="quote">{{ s['symptoms'] }}</p>
+  <div class="meta"><span class="chip chip-green">✓ {{ t('saved') }}</span> {{ t('date') }}: {{ s['created_at'] }} · {{ t('model') }}: {{ s['model_name'] }}</div>
+  <div class="disc">{{ t('disc') }}</div>
+  <a class="btn ghost-btn" href="{{ url_for('scan') }}">{{ t('again') }}</a>
+  <a class="btn ghost-btn" href="{{ url_for('history') }}">{{ t('nav_history') }}</a>
+</section>{% endblock %}

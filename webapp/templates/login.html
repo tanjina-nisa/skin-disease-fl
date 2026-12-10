@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% block body %}
+<section class="card narrow rise">
+  <h1>{{ t('nav_login') }}</h1><p class="sub">{{ t('tagline') }}</p>
+  <form method="post" novalidate>
+    <input type="hidden" name="csrf" value="{{ csrf() }}">
+    <label for="email">{{ t('email') }}</label><input id="email" name="email" type="email" maxlength="120" value="{{ form.get('email','') }}" autocomplete="email" required>
+    <label for="password">{{ t('password') }}</label><input id="password" name="password" type="password" autocomplete="current-password" required>
+    {% if err %}<div class="err">{{ t(err) }}</div>{% endif %}
+    <button class="btn" type="submit">{{ t('do_login') }}</button>
+  </form>
+  <p class="alt">{{ t('no_acc') }} <a href="{{ url_for('signup') }}">{{ t('nav_signup') }}</a></p>
+</section>{% endblock %}

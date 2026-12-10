@@ -1,0 +1,27 @@
+# big files: model weights and dataset (share via Google Drive instead)
+checkpoints/
+data/
+backup_cnx256/
+*.pt
+*.pth
+*.zip
+
+# python / environment
+.venv/
+__pycache__/
+*.pyc
+*.bak_small
+
+# logs
+logs/
+
+# website: private data (accounts, photos, secret key)
+webapp/instance/*
+webapp/uploads/*
+!webapp/instance/.gitkeep
+!webapp/uploads/.gitkeep
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

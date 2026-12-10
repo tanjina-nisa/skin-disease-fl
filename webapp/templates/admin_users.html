@@ -1,0 +1,23 @@
+{% extends 'base.html' %}{% block body %}
+<section class="card rise wide">
+  <h1>{{ t('a_users') }}</h1>
+  <div class="tabs"><a href="{{ url_for('admin') }}">{{ t('a_title') }}</a><a class="on" href="{{ url_for('admin_users') }}">{{ t('a_users') }}</a><a href="{{ url_for('admin_scans') }}">{{ t('a_scans') }}</a><a href="{{ url_for('admin_export') }}">{{ t('a_export') }}</a></div>
+  <form method="get" class="searchrow"><input type="text" name="q" value="{{ q }}" placeholder="{{ t('a_search_u') }}" maxlength="100"><button class="btn" type="submit">{{ t('go') }}</button></form>
+  <div class="tw"><table>
+    <tr><th>{{ t('a_name') }}</th><th>{{ t('email') }}</th><th>{{ t('a_role') }}</th><th>{{ t('a_status') }}</th><th>{{ t('a_scans') }}</th><th>{{ t('a_last_scan') }}</th><th>{{ t('a_actions') }}</th></tr>
+    {% for u in rows %}
+    <tr>
+      <td>{{ u['name'] }}</td><td>{{ u['email'] }}</td>
+      <td>{{ t('a_admin') if u['is_admin'] else t('a_user') }}</td>
+      <td><span class="chip {{ 'chip-green' if u['is_active'] else 'chip-red' }}" style="margin:0">{{ t('a_active') if u['is_active'] else t('a_blocked') }}</span></td>
+      <td>{{ u['n_scans'] }}</td><td>{{ u['last_scan'] or '-' }}</td>
+      <td class="acts">
+        {% for act, label, ask in [('block', t('a_unblock') if not u['is_active'] else t('a_block'), ''), ('admin', t('a_rmadmin') if u['is_admin'] else t('a_mkadmin'), ''), ('reset', t('a_reset'), t('a_ask_reset')), ('delete', t('a_deluser'), t('a_ask_user'))] %}
+        <form method="post" action="{{ url_for('admin_user_action', uid=u['id'], action=act) }}" {% if ask %}data-confirm="{{ ask }}"{% endif %}>
+          <input type="hidden" name="csrf" value="{{ csrf() }}"><button class="ghost sm {{ 'dng' if act == 'delete' }}" type="submit">{{ label }}</button></form>
+        {% endfor %}
+      </td>
+    </tr>
+    {% endfor %}
+  </table></div>
+</section>{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'base.html' %}{% block body %}
+<section class="card rise">
+  <h1>{{ t('history') }} <small class="sub">· {{ total }} {{ t('total') }}</small></h1>
+  <form method="get" class="searchrow">
+    <input type="text" name="q" value="{{ q }}" placeholder="{{ t('search') }}" maxlength="100">
+    <button class="btn" type="submit">{{ t('go') }}</button>
+    {% if q %}<a class="btn ghost-btn" href="{{ url_for('history') }}">{{ t('clear') }}</a>{% endif %}
+  </form>
+  {% if not rows %}<p class="sub">{{ t('none') if total else t('empty') }}</p>{% endif %}
+  {% for r in rows %}
+  {% set mal = r['pred_class'] in malignant %}
+  <div class="hist" style="animation-delay: {{ loop.index0 * 40 }}ms">
+    <a class="hl" href="{{ url_for('result', sid=r['id']) }}">
+      <img class="th" src="{{ url_for('scan_image', sid=r['id']) }}" alt="" loading="lazy">
+      <span class="hb"><b class="{{ 'red' if mal else 'green' }}">{{ cname(r['pred_class']) }} · {{ (r['confidence']*100)|round|int }}%</b>
+      {% if r['is_demo'] %}<span class="chip chip-amber">{{ t('demo_tag') }}</span>{% endif %}<br>
+      <span class="sub">{{ r['symptoms'][:140] }}{{ '…' if r['symptoms']|length > 140 }}</span><br><small class="mut">{{ r['created_at'] }}</small></span>
+    </a>
+    <form method="post" action="{{ url_for('delete_scan', sid=r['id']) }}" data-confirm="{{ t('del_ask') }}">
+      <input type="hidden" name="csrf" value="{{ csrf() }}"><button class="ghost" type="submit">{{ t('delete') }}</button></form>
+  </div>
+  {% endfor %}
+</section>{% endblock %}

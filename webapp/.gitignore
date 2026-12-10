@@ -1,0 +1,5 @@
+instance/*
+uploads/*
+!instance/.gitkeep
+!uploads/.gitkeep
+__pycache__/

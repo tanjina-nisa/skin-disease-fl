@@ -1,0 +1,25 @@
+{% extends 'base.html' %}{% block body %}
+<section class="card rise wide">
+  <h1>{{ t('a_scans') }} <small class="sub">· {{ total }} {{ t('a_shown') }}</small></h1>
+  <div class="tabs"><a href="{{ url_for('admin') }}">{{ t('a_title') }}</a><a href="{{ url_for('admin_users') }}">{{ t('a_users') }}</a><a class="on" href="{{ url_for('admin_scans') }}">{{ t('a_scans') }}</a><a href="{{ url_for('admin_export') }}">{{ t('a_export') }}</a></div>
+  <form method="get" class="searchrow">
+    <input type="text" name="q" value="{{ q }}" placeholder="{{ t('a_search_s') }}" maxlength="100">
+    <select name="cls"><option value="">{{ t('a_all_cls') }}</option>{% for c in classes %}<option value="{{ c }}" {{ 'selected' if c == cls }}>{{ cname(c) }}</option>{% endfor %}</select>
+    <label class="chk"><input type="checkbox" name="low" value="1" {{ 'checked' if low }}> {{ t('a_only_low') }}</label>
+    <button class="btn" type="submit">{{ t('go') }}</button>
+    {% if q or cls or low %}<a class="btn ghost-btn" href="{{ url_for('admin_scans') }}">{{ t('clear') }}</a>{% endif %}
+  </form>
+  {% if not rows %}<p class="sub">{{ t('none') }}</p>{% endif %}
+  {% for r in rows %}
+  <div class="hist">
+    <a class="hl" href="{{ url_for('admin_scan', sid=r['id']) }}">
+      <img class="th" src="{{ url_for('admin_image', sid=r['id']) }}" alt="" loading="lazy">
+      <span class="hb"><b class="{{ 'red' if r['pred_class'] in malignant else 'green' }}">{{ cname(r['pred_class']) }} · {{ (r['confidence']*100)|round|int }}%</b>
+      <span class="chip chip-green" style="margin-left:8px">{{ r['uname'] }}</span>{% if r['is_demo'] %}<span class="chip chip-amber">{{ t('demo_tag') }}</span>{% endif %}<br>
+      <span class="sub">{{ r['symptoms'][:120] }}{{ '…' if r['symptoms']|length > 120 }}</span><br><small class="mut">{{ r['created_at'] }}</small></span>
+    </a>
+    <form method="post" action="{{ url_for('admin_delete_scan', sid=r['id']) }}" data-confirm="{{ t('del_ask') }}">
+      <input type="hidden" name="csrf" value="{{ csrf() }}"><button class="ghost sm dng" type="submit">{{ t('delete') }}</button></form>
+  </div>
+  {% endfor %}
+</section>{% endblock %}

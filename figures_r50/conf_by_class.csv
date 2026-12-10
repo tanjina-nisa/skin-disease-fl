@@ -1,0 +1,29 @@
+model,class,n,recall,mean_conf_of_predicted_class,mean_prob_of_true_class
+Image only,akiec,49,0.7959,0.8429,0.7447
+Image only,bcc,78,0.7692,0.8099,0.6922
+Image only,bkl,165,0.5758,0.6516,0.4617
+Image only,df,17,0.7059,0.8599,0.6335
+Image only,mel,168,0.4524,0.5956,0.3368
+Image only,nv,1005,0.9383,0.6741,0.6448
+Image only,vasc,21,0.9048,0.942,0.9131
+Fusion (BN),akiec,49,0.7755,0.8274,0.7205
+Fusion (BN),bcc,78,0.8333,0.8189,0.7489
+Fusion (BN),bkl,165,0.5212,0.6877,0.4635
+Fusion (BN),df,17,0.5294,0.8097,0.574
+Fusion (BN),mel,168,0.5774,0.6662,0.4933
+Fusion (BN),nv,1005,0.9522,0.7331,0.7156
+Fusion (BN),vasc,21,0.9524,0.9711,0.9366
+Fusion (EN),akiec,49,0.7755,0.8303,0.7252
+Fusion (EN),bcc,78,0.8333,0.8272,0.7564
+Fusion (EN),bkl,165,0.5394,0.688,0.4763
+Fusion (EN),df,17,0.5294,0.8056,0.5728
+Fusion (EN),mel,168,0.5655,0.6596,0.4832
+Fusion (EN),nv,1005,0.9463,0.7294,0.7121
+Fusion (EN),vasc,21,0.9524,0.971,0.9371
+"Fusion, text masked",akiec,49,0.7755,0.8223,0.7104
+"Fusion, text masked",bcc,78,0.8205,0.8276,0.7424
+"Fusion, text masked",bkl,165,0.497,0.6975,0.4566
+"Fusion, text masked",df,17,0.5882,0.8205,0.5693
+"Fusion, text masked",mel,168,0.369,0.6348,0.3299
+"Fusion, text masked",nv,1005,0.9493,0.7671,0.748
+"Fusion, text masked",vasc,21,0.9524,0.9775,0.9406

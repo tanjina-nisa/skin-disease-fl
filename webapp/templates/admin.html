@@ -1,0 +1,27 @@
+{% extends 'base.html' %}{% block body %}
+<section class="card rise">
+  <h1>{{ t('a_title') }}</h1>
+  <div class="tabs"><a class="on" href="{{ url_for('admin') }}">{{ t('a_title') }}</a><a href="{{ url_for('admin_users') }}">{{ t('a_users') }}</a><a href="{{ url_for('admin_scans') }}">{{ t('a_scans') }}</a><a href="{{ url_for('admin_export') }}">{{ t('a_export') }}</a></div>
+  {% if demo %}<div class="warn">{{ t('a_model_err') }} {{ load_error or '-' }}</div>{% endif %}
+  <div class="stats">
+    <div><b>{{ stats.users }}</b><span>{{ t('a_users') }}</span></div>
+    <div><b>{{ stats.scans }}</b><span>{{ t('a_scans') }}</span></div>
+    <div><b>{{ stats.today }}</b><span>{{ t('a_today') }}</span></div>
+    <div><b>{{ stats.low }}</b><span>{{ t('a_low') }}</span></div>
+    <div><b>{{ (stats.avg*100)|round|int }}%</b><span>{{ t('a_avg') }}</span></div>
+    <div><b>{{ stats.demo }}</b><span>{{ t('a_demo') }}</span></div>
+  </div>
+  <h3>{{ t('a_dist') }}</h3>
+  {% for c, n in dist %}
+  <div class="bar-row"><span class="bl">{{ cname(c) }}</span>
+    <div class="trk"><div class="fill {{ 'red' if c in malignant else 'green' }}" data-w="{{ (n / top * 100)|round|int }}"></div></div><span class="bp">{{ n }}</span></div>
+  {% endfor %}
+  <h3>{{ t('a_recent') }}</h3>
+  {% for r in recent %}
+  <a class="hist" href="{{ url_for('admin_scan', sid=r['id']) }}" style="text-decoration:none;color:inherit">
+    <img class="th" src="{{ url_for('admin_image', sid=r['id']) }}" alt="">
+    <span class="hb"><b class="{{ 'red' if r['pred_class'] in malignant else 'green' }}">{{ cname(r['pred_class']) }} · {{ (r['confidence']*100)|round|int }}%</b><br>
+    <span class="sub">{{ r['uname'] }} · {{ r['created_at'] }}</span></span></a>
+  {% endfor %}
+  <div class="disc">{{ t('a_note') }}</div>
+</section>{% endblock %}

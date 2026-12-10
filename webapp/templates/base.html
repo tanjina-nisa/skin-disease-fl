@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="{{ L }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ t('app') }}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Noto+Sans+Bengali:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="{{ 'bn' if L == 'bn' else '' }}">
+<header class="top">
+  <a class="brand" href="{{ url_for('index') }}"><span class="dot"></span>{{ t('app') }}</a>
+  <nav>
+    {% if user %}
+      <a href="{{ url_for('scan') }}" class="{{ 'on' if request.endpoint == 'scan' }}">{{ t('nav_scan') }}</a>
+      <a href="{{ url_for('history') }}" class="{{ 'on' if request.endpoint == 'history' }}">{{ t('nav_history') }}</a>
+      {% if user['is_admin'] %}<a href="{{ url_for('admin') }}" class="{{ 'on' if request.endpoint and request.endpoint.startswith('admin') }}">{{ t('nav_admin') }}</a>{% endif %}
+    {% else %}
+      <a href="{{ url_for('login') }}" class="{{ 'on' if request.endpoint == 'login' }}">{{ t('nav_login') }}</a>
+      <a href="{{ url_for('signup') }}" class="{{ 'on' if request.endpoint == 'signup' }}">{{ t('nav_signup') }}</a>
+    {% endif %}
+  </nav>
+  <span class="sp"></span>
+  {% if user %}
+    <span class="who">{{ user['name'] }}</span>
+    <form method="post" action="{{ url_for('logout') }}" class="inl"><input type="hidden" name="csrf" value="{{ csrf() }}"><button class="ghost" type="submit">{{ t('nav_logout') }}</button></form>
+  {% endif %}
+  <span class="lang">
+    <a href="{{ url_for('set_lang', code='en', next=request.full_path.rstrip('?')) }}" class="{{ 'on' if L == 'en' }}">EN</a>
+    <a href="{{ url_for('set_lang', code='bn', next=request.full_path.rstrip('?')) }}" class="{{ 'on' if L == 'bn' }}">বাংলা</a>
+  </span>
+</header>
+{% if demo %}<div class="demo-bar">{{ t('demo_banner') }}</div>{% endif %}
+<main>
+  {% with msgs = get_flashed_messages() %}{% for m in msgs %}<div class="flash">{{ m }}</div>{% endfor %}{% endwith %}
+  {% block body %}{% endblock %}
+</main>
+<footer>{{ t('footer') }}</footer>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

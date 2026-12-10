@@ -1,0 +1,4 @@
+model,n,accuracy,mean_confidence,conf_correct,conf_wrong,ECE,Brier,NLL,pct_conf>=0.9,acc_when_conf>=0.9,acc_when_conf<0.7
+Fusion (BN),1503,0.8723,0.7924,0.8065,0.6955,0.1263,0.2218,0.5676,18.1,0.864,0.5114
+Fusion (EN),1503,0.8756,0.7906,0.8036,0.6995,0.1315,0.2213,0.5674,18.1,0.875,0.5137
+"Fusion, text masked",1503,0.8669,0.7945,0.8059,0.7202,0.1119,0.2379,0.6147,17.8,0.8577,0.5575

@@ -1,0 +1,26 @@
+{% extends 'base.html' %}{% block body %}
+<section class="card rise" id="scan-card">
+  <h1>{{ t('scan_title') }}</h1>
+  <p class="sub">{{ t('welcome') }}, {{ user['name'] }}</p>
+  <form method="post" enctype="multipart/form-data" id="scan-form" novalidate>
+    <input type="hidden" name="csrf" value="{{ csrf() }}">
+    <label>{{ t('skin_img') }}</label>
+    <label class="drop" id="drop" for="image">
+      <span class="pv" id="pv"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg></span>
+      <span><b id="drop-t">{{ t('choose') }}</b><br><small>{{ t('img_hint') }}</small></span>
+      <input type="file" id="image" name="image" accept="image/jpeg,image/png" hidden>
+    </label>
+    <label for="symptoms">{{ t('symptoms') }}</label>
+    <textarea id="symptoms" name="symptoms" maxlength="500" placeholder="{{ t('sym_ph') }}">{{ sym }}</textarea>
+    <div class="hint"><span id="cnt">0</span>/500</div>
+    {% if err %}<div class="err">{{ t(err) }}</div>{% endif %}
+    <button class="btn teal" type="submit">{{ t('analyze') }} →</button>
+    <p class="hint priv">{{ t('privacy') }}</p>
+  </form>
+</section>
+<div class="overlay" id="busy" hidden>
+  <div class="card center rise">
+    <div class="scanbox"><img id="busy-img" alt=""><i class="line"></i></div>
+    <p>{{ t('analyzing') }}</p><div class="dots"><span></span><span></span><span></span></div>
+  </div>
+</div>{% endblock %}

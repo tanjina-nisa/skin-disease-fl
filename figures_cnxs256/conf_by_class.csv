@@ -1,0 +1,22 @@
+model,class,n,recall,mean_conf_of_predicted_class,mean_prob_of_true_class
+Fusion (BN),akiec,49,0.7755,0.865,0.7449
+Fusion (BN),bcc,78,0.8718,0.896,0.8218
+Fusion (BN),bkl,165,0.6242,0.8114,0.5676
+Fusion (BN),df,17,0.8235,0.8289,0.7787
+Fusion (BN),mel,168,0.6131,0.7734,0.5749
+Fusion (BN),nv,1005,0.9602,0.7762,0.7536
+Fusion (BN),vasc,21,0.9524,0.9809,0.9478
+Fusion (EN),akiec,49,0.8163,0.8749,0.7541
+Fusion (EN),bcc,78,0.859,0.8948,0.8197
+Fusion (EN),bkl,165,0.6364,0.8095,0.5718
+Fusion (EN),df,17,0.8235,0.8329,0.7867
+Fusion (EN),mel,168,0.6071,0.7738,0.5717
+Fusion (EN),nv,1005,0.9632,0.7735,0.7513
+Fusion (EN),vasc,21,0.9524,0.9807,0.948
+"Fusion, text masked",akiec,49,0.7755,0.8496,0.7426
+"Fusion, text masked",bcc,78,0.8718,0.9049,0.8208
+"Fusion, text masked",bkl,165,0.6424,0.8152,0.5738
+"Fusion, text masked",df,17,0.8235,0.8108,0.769
+"Fusion, text masked",mel,168,0.5714,0.7755,0.5137
+"Fusion, text masked",nv,1005,0.9562,0.7788,0.7519
+"Fusion, text masked",vasc,21,0.9524,0.9814,0.947

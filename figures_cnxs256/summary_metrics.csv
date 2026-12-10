@@ -1,0 +1,4 @@
+model,accuracy,macro_f1,macro_auc
+Fusion: image+text (EN),0.8756,0.7841,0.9524
+Fusion: image+text (BN),0.8723,0.7779,0.9517
+"Fusion, text masked",0.8669,0.7702,0.9476
